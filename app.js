@@ -12,8 +12,8 @@
   const T = {
     en: {
       tagline: "H-1B odds, by the numbers",
-      h1: "Will an employer sponsor you, and what are your lottery odds?",
-      lede: "Enter a role, a city and an offer. We place the wage on the official DOL wage-level ladder, estimate your H-1B selection odds under the weighted lottery in effect since FY2027, and list employers that filed for this role in this city in FY2026.",
+      h1: "Know your H-1B odds. Before you sign.",
+      lede: "Your role, your city, your offer. See your wage level, your lottery odds under the new weighted selection, and who actually sponsors.",
       role: "Job title or occupation", city: "Metro area (worksite)", wage: "Annual offer wage (USD)",
       wageHint: "Base salary as it would appear on the LCA.",
       masters: "I will hold a U.S. master's degree or higher (eligible for the 20,000 master's cap)",
@@ -40,7 +40,7 @@
       oldL: (p) => `For comparison: under the old unweighted lottery, the same pool would give everyone about ${pct(p)}.`,
       mcBtn: "Check with a Monte Carlo simulation", mcRun: "Simulating…",
       mcOut: (p, r, n) => `Monte Carlo: ${pct(p, 1)} (${r} lotteries, pool scaled to ${n.toLocaleString()} people).`,
-      st_n: "certified LCAs", st_emp: "distinct employers", st_med: "median offered wage", st_pct: "your offer is higher than",
+      st_n: "certified LCAs", st_emp: "distinct employers", st_med: "median offered wage", st_pct: "of these LCAs pay less than your offer",
       st_pctv: (p) => `${pct(p)} of LCAs`,
       mixLbl: "Prevailing-wage level mix on these LCAs (I → IV):",
       th: ["Employer", "LCAs", "Median wage", "Level mix I→IV", "New", "USCIS FY23 new approvals"],
@@ -50,6 +50,9 @@
       socHint: (soc, title, share) => `→ SOC ${soc} ${title}${share ? ` (${pct(share)} of LCAs with this title)` : ""}`,
       areaHint: (n) => `${n.toLocaleString()} certified H-1B LCAs here in FY2026 (all roles)`,
       alsoAs: "Also filed as:",
+      kicker: "Visa Odds for international students", navOdds: "Odds", navEmp: "Employers", navMethod: "Method",
+      you: "you", lgSel: "selected", lgNot: "not selected", byLevel: "Odds at each wage level", costT: "Costs and rules in flux",
+      oddsHeadN: (k) => `Out of 100 people like you, about ${k} get selected in one lottery`,
       A: (s) => [
         `Weighted selection: Level IV enters the pool 4×, III 3×, II 2×, I 1× (8 CFR 214.2(h)(8)(iii)(A)(4)(ii), in effect since FY2027).`,
         `Step 1 picks the regular cap from everyone. Step 2 picks the master's cap from U.S. master's holders not picked in step 1. Selections are split 65:20 between the two steps (assumption; USCIS does not publish the split).`,
@@ -68,8 +71,8 @@
     },
     zh: {
       tagline: "用数据看 H-1B 中签率",
-      h1: "雇主会不会为你办 H-1B？你的抽签概率有多大？",
-      lede: "输入职位、城市和薪资：我们会对照劳工部（DOL）官方工资等级判断你的薪资属于第几级，按 FY2027 起实施的加权抽签规则估算中签概率，并列出 FY2026 在该城市为该职位申报过 LCA 的雇主。",
+      h1: "签 offer 之前，先看清你的 H-1B 胜算。",
+      lede: "输入职位、城市和薪资，看清你的工资等级、新加权抽签下的中签概率，以及真正会担保的雇主。",
       role: "职位名称 / 职业", city: "工作地都会区", wage: "年薪 Offer（美元）",
       wageHint: "以 LCA 上会写的基本工资为准",
       masters: "我将持有美国硕士或以上学位（可参加 2 万名额的硕士抽签）",
@@ -96,7 +99,7 @@
       oldL: (p) => `对比：在旧的不加权抽签下，同样的注册人数里每个人约 ${pct(p)}。`,
       mcBtn: "用蒙特卡洛模拟验证", mcRun: "模拟中…",
       mcOut: (p, r, n) => `蒙特卡洛：${pct(p, 1)}（${r} 次抽签，注册人数按比例缩至 ${n.toLocaleString()} 人）`,
-      st_n: "份已认证 LCA", st_emp: "家不同雇主", st_med: "LCA 薪资中位数", st_pct: "你的薪资高于",
+      st_n: "份已认证 LCA", st_emp: "家不同雇主", st_med: "LCA 薪资中位数", st_pct: "的 LCA 薪资低于你的 offer",
       st_pctv: (p) => `${pct(p)} 的 LCA`,
       mixLbl: "这些 LCA 的现行工资等级分布（I → IV）：",
       th: ["雇主", "LCA 数", "薪资中位数", "等级分布 I→IV", "新雇", "USCIS FY23 新雇批准"],
@@ -106,6 +109,9 @@
       socHint: (soc, title, share) => `→ SOC ${soc} ${title}${share ? `（该职位名称中 ${pct(share)} 的 LCA 属于此类）` : ""}`,
       areaHint: (n) => `FY2026 此地共 ${n.toLocaleString()} 份已认证 H-1B LCA（所有职业）`,
       alsoAs: "也常归类为：",
+      kicker: "写给国际学生的 H-1B 概率工具", navOdds: "概率", navEmp: "雇主", navMethod: "方法",
+      you: "你", lgSel: "抽中", lgNot: "未抽中", byLevel: "各工资等级的中签概率", costT: "仍在变化的费用与规则",
+      oddsHeadN: (k) => `100 个和你条件一样的人里，一次抽签大约 ${k} 人中签`,
       A: (s) => [
         `加权抽签：IV 级进入抽签池 4 次、III 级 3 次、II 级 2 次、I 级 1 次（8 CFR 214.2(h)(8)(iii)(A)(4)(ii)，FY2027 起生效）。`,
         `第一轮从所有人中抽常规名额；第二轮从第一轮未中的美国硕士中抽硕士名额。抽中总数按 65:20 分给两轮（假设；USCIS 未公布实际比例）。`,
@@ -203,13 +209,21 @@
     return { n: pool.n, sel: pool.sel, mix: M.SCENARIOS.mix[$("mix").value], masters: M.SCENARIOS.mastersShare.fy2027, rule: $("rule").value };
   }
 
+  function show(on) {
+    ["results", "market-sec", "assum-sec"].forEach((id) => ($(id).hidden = !on));
+    $("empty").hidden = on;
+  }
+
   async function run() {
     const r = resolveSoc($("title").value), a = resolveArea($("area").value), wage = +$("wage").value;
     const socInfo = r && state.socMap.get(r.soc);
     $("socHint").innerHTML = socInfo ? esc(t("socHint")(r.soc, socInfo.title, r.share)) + altLinks(r.alts) : "";
     $("areaHint").textContent = a ? t("areaHint")(a.lca) : "";
-    if (!r || !a || !(wage > 0)) { $("results").hidden = true; $("empty").hidden = false; $("empty").textContent = t("empty"); return; }
-    $("empty").hidden = true;
+    document.querySelectorAll("[data-p]").forEach((b) => {
+      const p = PRESETS[+b.dataset.p];
+      b.classList.toggle("on", !!a && p.area === a.code && +p.wage === wage && $("title").value === p.title);
+    });
+    if (!r || !a || !(wage > 0)) { show(false); $("emptyText").textContent = t("empty"); return; }
     const d = await loadSoc(r.soc);
     const s = scenario();
     const raw = d.wages[a.code];
@@ -227,40 +241,50 @@
     $("assum").innerHTML = t("A")(s).map((x) => `<li>${x}</li>`).join("");
     $("costs").innerHTML = t("C").map((x) => `<li>${x}</li>`).join("");
     $("mcOut").textContent = "";
-    $("results").hidden = false;
+    show(true);
   }
 
   function renderLevel(d, a, wage, th, lv) {
     const b = $("badge");
-    if (!th) { b.className = "badge l0"; b.textContent = "?"; $("levelText").innerHTML = t("noWage"); $("ladder").innerHTML = ""; $("nextStep").textContent = ""; return; }
-    b.className = "badge l" + lv; b.textContent = ROMAN[lv];
-    $("levelText").innerHTML = `<b>${t("lvNames")[lv]}</b><br><span class="muted">${t("levelTxt")(lv, a.name, d.title)}</span>`;
-    // ladder from 0.8*L1 to 1.2*L4
-    const lo = th[0] * 0.8, hi = th[3] * 1.2, pos = (x) => Math.max(0, Math.min(100, ((x - lo) / (hi - lo)) * 100));
+    if (!th) { b.className = "badge bq"; b.textContent = "?"; $("levelText").innerHTML = esc(t("noWage")); $("ladder").innerHTML = ""; $("nextStep").textContent = ""; return; }
+    b.className = "badge" + (lv === 0 ? " b0" : ""); b.textContent = ROMAN[lv];
+    $("levelText").innerHTML = `<b>${t("lvNames")[lv]}</b><br><span>${t("levelTxt")(lv, a.name, d.title)}</span>`;
+    const lo = Math.min(th[0] * 0.8, wage * 0.95), hi = Math.max(th[3] * 1.15, wage * 1.05);
+    const pos = (x) => ((x - lo) / (hi - lo)) * 100;
     const segs = [lo, ...th, hi];
-    const cls = ["l0", "l1", "l2", "l3", "l4"];
-    $("ladder").innerHTML = `<div class="track">${segs.slice(0, -1).map((x, i) => `<span class="${cls[i]}" style="flex:${segs[i + 1] - x}"></span>`).join("")}</div>
-      <div class="pin" style="left:${pos(wage)}%" data-v="${fmtK(wage)}"></div>
-      <div class="ticks">${th.map((x, i) => `<span>${ROMAN[i + 1]} ${fmtK(x)}</span>`).join("")}</div>`;
+    $("ladder").innerHTML = `<div class="track">${segs.slice(0, -1).map((x, i) => `<span class="c${i}" style="flex:${segs[i + 1] - x}"></span>`).join("")}</div>
+      <div class="pin" style="left:${pos(wage).toFixed(2)}%" data-v="${t("you")} ${fmtK(wage)}"></div>
+      <div class="ticks">${th.map((x, i) => `<span style="left:${pos(x).toFixed(2)}%"><b>${ROMAN[i + 1]}</b>${fmtK(x)}</span>`).join("")}</div>`;
     const ns = $("nextStep");
     ns.className = "note" + (lv === 0 ? " warn" : "");
     ns.innerHTML = lv === 0 ? t("below") + " " + t("next")(1, th[0]) : lv < 4 ? t("next")(lv + 1, th[lv]) : t("top");
   }
 
-  function gauge(p) {
-    const r = 80, cx = 100, cy = 105, a0 = Math.PI, a1 = Math.PI * (1 - p);
-    const pt = (a) => [cx + r * Math.cos(a), cy - r * Math.sin(a)];
-    const [x0, y0] = pt(a0), [x1, y1] = pt(a1), [xe, ye] = pt(0);
-    return `<path d="M${x0},${y0} A${r},${r} 0 0 1 ${xe},${ye}" stroke="var(--soft)" stroke-width="16" fill="none" stroke-linecap="round"/>
-            <path d="M${x0},${y0} A${r},${r} 0 0 1 ${x1.toFixed(2)},${y1.toFixed(2)}" stroke="var(--accent)" stroke-width="16" fill="none" stroke-linecap="round"/>`;
+  // SVG ring: track + gradient arc. q given -> static arc; else arc starts empty (animated by caller).
+  function ring(c, r, w, id, q) {
+    const C = 2 * Math.PI * r, off = q == null ? C : C * (1 - q);
+    return `<defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--blue2)"/><stop offset="1" stop-color="var(--blue)"/></linearGradient></defs>
+      <circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="var(--track)" stroke-width="${w}"/>
+      <circle class="arc" cx="${c}" cy="${c}" r="${r}" fill="none" stroke="url(#${id})" stroke-width="${w}" stroke-linecap="round"
+        stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}"/>`;
   }
 
   function renderOdds(o, old, lotLv, masters) {
     const arr = masters ? o.withMasters : o.noMasters;
-    if (lotLv == null) { $("gauge").innerHTML = gauge(0); $("oddsVal").textContent = "–"; $("oddsSub").textContent = ""; }
-    else { const p = arr[lotLv]; $("gauge").innerHTML = gauge(p); $("oddsVal").textContent = pct(p); $("oddsSub").textContent = t("oddsSub")(masters); }
-    $("levelBars").innerHTML = arr.map((p, i) => `<span class="${i === lotLv ? "me" : ""}">${t("lvRow")(i)}${i === lotLv ? " ←" : ""}</span>
-      <div class="bar"><i class="l${i + 1}" style="width:${(p * 100).toFixed(1)}%"></i></div><span class="${i === lotLv ? "me" : ""}">${pct(p)}</span>`).join("");
+    const p = lotLv == null ? null : arr[lotLv];
+    const k = p == null ? 0 : Math.round(p * 100);
+    $("oddsHead").textContent = p == null ? t("oddsT") : t("oddsHeadN")(k);
+    $("oddsVal").textContent = p == null ? "–" : pct(p);
+    $("oddsSub").textContent = p == null ? "" : t("oddsSub")(masters);
+    // Big activity-style ring; the arc animates from its previous value
+    const svg = $("tickets");
+    if (!svg.firstChild) svg.innerHTML = ring(110, 92, 22, "g0") ;
+    const arc = svg.querySelector(".arc"), C = 2 * Math.PI * 92;
+    requestAnimationFrame(() => arc.setAttribute("stroke-dashoffset", (C * (1 - (p || 0))).toFixed(1)));
+    svg.setAttribute("aria-label", p == null ? "" : t("oddsHeadN")(k));
+    $("levelBars").innerHTML = arr.map((q, i) => `<div class="mr ${i === lotLv ? "me" : ""}">
+      <svg viewBox="0 0 120 120">${ring(60, 48, 12, "g" + (i + 1), q)}</svg>
+      <b>${pct(q)}</b><span>${t("lvRow")(i)}${i === lotLv ? " · " + t("you") : ""}</span></div>`).join("");
     $("oldLottery").textContent = t("oldL")(masters ? old.withMasters[0] : old.noMasters[0]);
   }
 
@@ -275,25 +299,23 @@
     }
     $("market").innerHTML = [
       [st.n.toLocaleString(), t("st_n") + (isNat ? " (US)" : "")], [st.emp.toLocaleString(), t("st_emp")],
-      [st.wq ? fmt$(st.wq[2]) : "–", t("st_med")], [below == null ? "–" : t("st_pctv")(below), t("st_pct")],
-    ].map(([v, l]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join("");
+      [st.wq ? fmt$(st.wq[2]) : "–", t("st_med")], [below == null ? "–" : pct(below), t("st_pct")],
+    ].map(([v, l]) => `<div class="stat"><b>${v}</b><span>${esc(l)}</span></div>`).join("");
     const tot = st.levels.reduce((x, y) => x + y, 0) || 1;
-    $("mixBar").innerHTML = `<div class="note" style="margin:0 0 6px">${t("mixLbl")}</div><div class="mix">${st.levels.map((n, i) => `<span class="l${i + 1}" style="flex:${n}">${n / tot > 0.07 ? ROMAN[i + 1] + " " + pct(n / tot) : ""}</span>`).join("")}</div>`;
+    $("mixBar").innerHTML = `<div class="mixlbl">${t("mixLbl")}</div><div class="mix">${st.levels.map((n, i) => `<span class="c${i + 1}" style="flex:${n}">${n / tot > 0.08 ? ROMAN[i + 1] + " · " + pct(n / tot) : ""}</span>`).join("")}</div>`;
   }
 
   function renderEmployers(d, a) {
     const nat = $("scope").checked || !d.areas[a.code];
     const st = nat ? d.national : d.areas[a.code];
     const th = t("th");
-    $("emp").querySelector("thead").innerHTML = `<tr><th>${th[0]}</th><th class="num">${th[1]}</th><th class="num">${th[2]}</th><th>${th[3]}</th><th class="num">${th[4]}</th><th class="num">${th[5]}</th></tr>`;
-    const rows = st.top.map(([name, n, med, lv, nw, ce, dep, hub]) => {
-      const tot = lv.reduce((x, y) => x + y, 0) || 1;
-      return `<tr><td>${esc(name)}${ce ? `<span class="tag ce">${t("ce")}</span>` : ""}${dep ? `<span class="tag dep">${t("dep")}</span>` : ""}</td>
-        <td class="num">${n}</td><td class="num">${fmt$(med)}</td>
-        <td><div class="mini" title="I ${lv[0]} · II ${lv[1]} · III ${lv[2]} · IV ${lv[3]}">${lv.map((x, i) => `<span class="l${i + 1}" style="flex:${x}"></span>`).join("")}</div></td>
-        <td class="num">${nw}</td><td class="num">${hub == null ? "–" : hub.toLocaleString()}</td></tr>`;
-    });
-    $("emp").querySelector("tbody").innerHTML = (!d.areas[a.code] ? `<tr><td colspan="6" class="muted">${t("noArea")}</td></tr>` : "") + rows.join("");
+    $("emp").querySelector("thead").innerHTML = `<tr><th class="rk">#</th><th>${th[0]}</th><th class="num">${th[1]}</th><th class="num">${th[2]}</th><th>${th[3]}</th><th class="num">${th[4]}</th><th class="num">${th[5]}</th></tr>`;
+    const rows = st.top.map(([name, n, med, lv, nw, ce, dep, hub], i) =>
+      `<tr><td class="rank">${i + 1}</td><td class="name">${esc(name)}${ce ? `<span class="tag ce">${t("ce")}</span>` : ""}${dep ? `<span class="tag dep">${t("dep")}</span>` : ""}</td>
+        <td class="num">${n.toLocaleString()}</td><td class="num">${fmt$(med)}</td>
+        <td><div class="mini" title="I ${lv[0]} · II ${lv[1]} · III ${lv[2]} · IV ${lv[3]}">${lv.map((x, j) => `<span class="c${j + 1}" style="flex:${x}"></span>`).join("")}</div></td>
+        <td class="num">${nw.toLocaleString()}</td><td class="num">${hub == null ? "–" : hub.toLocaleString()}</td></tr>`);
+    $("emp").querySelector("tbody").innerHTML = (!d.areas[a.code] ? `<tr><td colspan="7" class="muted">${t("noArea")}</td></tr>` : "") + rows.join("");
   }
 
   function runMC() {
