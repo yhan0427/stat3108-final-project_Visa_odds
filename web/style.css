@@ -24,8 +24,10 @@ button{font:inherit;cursor:pointer}
 .nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
 .navin{max-width:1040px;margin:0 auto;height:48px;padding:0 max(22px,4vw);display:flex;align-items:center;gap:28px}
 .brand{font-weight:600;font-size:19px;letter-spacing:-.02em}
-.navlinks{display:flex;gap:24px;margin-left:auto;font-size:13px}
-.navlinks a{color:var(--ink);opacity:.8;text-decoration:none}.navlinks a:hover{opacity:1}
+.navlinks{display:flex;gap:6px;margin-left:auto;font-size:13px}
+.navlinks a{color:var(--ink);opacity:.8;text-decoration:none;padding:5px 12px;border-radius:999px;transition:color .25s,background .25s,opacity .25s}
+.navlinks a:hover{opacity:1}
+.navlinks a.on{opacity:1;color:var(--blue);background:color-mix(in srgb,var(--blue) 12%,transparent);font-weight:500}
 .langmenu{position:relative}
 .langbtn{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;color:var(--ink);border-radius:999px;
   padding:5px 10px;font:inherit;font-size:13px;font-weight:500;cursor:pointer;transition:background .2s}

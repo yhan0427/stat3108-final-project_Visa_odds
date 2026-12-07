@@ -43,6 +43,7 @@
     ["title", "area", "wage", "masters", "pool", "mix", "rule", "scope"].forEach((id) => $(id).addEventListener("input", debounce(run, 250)));
     document.querySelectorAll("[data-p]").forEach((b) => b.addEventListener("click", () => applyPreset(PRESETS[+b.dataset.p])));
     initLangMenu();
+    initNavHighlight();
     $("mcBtn").addEventListener("click", runMC);
     $("socHint").addEventListener("click", (e) => { const a = e.target.closest("a.alt"); if (a) { e.preventDefault(); $("title").value = a.dataset.t; run(); } });
     applyLang();
@@ -51,6 +52,20 @@
 
   function applyPreset(p) {
     $("title").value = p.title; $("area").value = state.areaByCode.get(p.area).name; $("wage").value = p.wage; run();
+  }
+
+  // Highlight the nav link of the section currently under the sticky bar.
+  function initNavHighlight() {
+    const links = [...document.querySelectorAll(".navlinks a")];
+    const update = () => {
+      const y = innerHeight * 0.35, atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+      let cur = null;
+      links.forEach((a) => { const s = document.querySelector(a.getAttribute("href")); if (s && !s.hidden && s.getBoundingClientRect().top <= y) cur = a; });
+      if (atEnd) cur = links.filter((a) => !document.querySelector(a.getAttribute("href")).hidden).pop() || cur;
+      links.forEach((a) => { a.classList.toggle("on", a === cur); if (a === cur) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+    };
+    addEventListener("scroll", update, { passive: true }); addEventListener("resize", update);
+    new ResizeObserver(update).observe(document.body); update();
   }
 
   function initLangMenu() {
