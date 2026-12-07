@@ -89,6 +89,7 @@ Fixed assumptions:
   - the **proposed $103,265 cap fee** (not final).
 - **Wage table.** Uses the All Industries table. Universities and research organizations use the lower ACWIA table, but they are usually cap-exempt anyway.
 - **USCIS approvals.** The FY2023 bulk file appears incomplete.
+- **Translations.** The UI is available in 简体中文, 繁體中文, English, हिन्दी, 한국어, Tiếng Việt, 日本語, Español and Português (`web/i18n.js`). Everything except Chinese and English was machine-assisted and should be reviewed by a native speaker. Any missing string falls back to English, and job titles and employer names stay in English as filed.
 
 ## Headline numbers (for slides)
 

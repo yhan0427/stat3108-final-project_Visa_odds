@@ -9,16 +9,8 @@
     ["27", "Arts & Media", "艺术与传媒"], ["*", "Other", "其他"],
   ];
   const MAIN = new Set(GROUPS.map((g) => g[0]));
-  const L = {
-    en: { search: "Search a job title, occupation or SOC code", titles: "Job titles", occs: "Occupations", all: "All",
-      az: "A–Z", filings: "Most filings", entry: "Most entry-level", rel: "Best match", entryOnly: "Entry-friendly only (≥ 60% Level I–II)",
-      lca: "LCAs", entryPct: "entry", none: "No roles match. Try a shorter word, or switch to Occupations.",
-      more: (n) => `Show ${n.toLocaleString()} more`, count: (n) => `${n.toLocaleString()} results`, close: "Done", soc: "SOC" },
-    zh: { search: "搜索职位名称、职业或 SOC 代码", titles: "职位名称", occs: "职业分类", all: "全部",
-      az: "A–Z", filings: "申报最多", entry: "入门级最多", rel: "最相关", entryOnly: "只看入门友好（一、二级 ≥ 60%）",
-      lca: "LCA", entryPct: "入门", none: "没有匹配的职位。试试更短的关键词，或切换到“职业分类”。",
-      more: (n) => `再显示 ${n.toLocaleString()} 个`, count: (n) => `${n.toLocaleString()} 个结果`, close: "完成", soc: "SOC" },
-  };
+  // Strings live in i18n.js; anything a language lacks falls back to English.
+  const strings = (lang) => { const P = window.VO_I18N.PK; return Object.assign({ soc: "SOC" }, P.en, P[lang] || {}); };
   const PAGE = 250;
   let D, S = { mode: "titles", group: "all", sort: "az", letter: null, entryOnly: false, q: "", shown: PAGE };
   let rowsCache = null;
@@ -114,7 +106,7 @@
   }
 
   function render() {
-    const lang = D.getLang(), t = L[lang], dlg = document.getElementById("picker");
+    const lang = D.getLang(), t = strings(lang), dlg = document.getElementById("picker");
     dlg.querySelector("#pk-q").placeholder = t.search;
     dlg.querySelector("#pk-close").textContent = t.close;
     dlg.querySelector("#pk-entry-l").textContent = t.entryOnly;
@@ -123,7 +115,7 @@
     const sorts = (S.q ? [["rel", t.rel]] : []).concat([["az", t.az], ["filings", t.filings], ["entry", t.entry]]);
     dlg.querySelector("#pk-sort").innerHTML = seg("sort", sorts, S.sort);
     dlg.querySelector("#pk-groups").innerHTML = `<button type="button" data-k="group" data-v="all" class="${S.group === "all" ? "on" : ""}">${t.all}</button>` +
-      GROUPS.map(([c, en, zh]) => `<button type="button" data-k="group" data-v="${c}" class="${S.group === c ? "on" : ""}">${lang === "zh" ? zh : en}</button>`).join("");
+      GROUPS.map(([c, en], i) => `<button type="button" data-k="group" data-v="${c}" class="${S.group === c ? "on" : ""}">${(t.groups && t.groups[i]) || en}</button>`).join("");
 
     let rows = filtered();
     const az = S.sort === "az";
@@ -137,7 +129,7 @@
     let html = `<div class="pk-count">${t.count(total)}</div>`, last = null;
     for (const r of view) {
       if (az) { const fl = firstLetter(r.name); if (fl !== last) { html += `<div class="pk-letter">${fl}</div>`; last = fl; } }
-      const sub = S.mode === "titles" ? `${t.soc} ${r.soc} · ${esc(r.socTitle)}` : `${t.soc} ${r.soc}${r.med ? ` · median $${Math.round(r.med / 1000)}k` : ""}`;
+      const sub = S.mode === "titles" ? `${t.soc} ${r.soc} · ${esc(r.socTitle)}` : `${t.soc} ${r.soc}${r.med ? ` · ${t.med} $${Math.round(r.med / 1000)}k` : ""}`;
       const ent = r.entry == null ? "" : `<span class="pk-ent ${r.entry >= 0.6 ? "hi" : ""}">${Math.round(r.entry * 100)}% ${t.entryPct}</span>`;
       html += `<button type="button" class="pk-row" data-k="pick" data-name="${esc(r.name)}">
         <span class="pk-main"><b>${hl(r.name, S.q)}</b><small>${hl(sub, S.q)}</small></span>
