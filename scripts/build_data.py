@@ -33,6 +33,8 @@ COLS = ["CASE_NUMBER", "CASE_STATUS", "VISA_CLASS", "JOB_TITLE", "SOC_CODE", "SO
         "PW_UNIT_OF_PAY", "PW_WAGE_LEVEL", "H_1B_DEPENDENT"]
 ANNUAL = {"Year": 1, "Hour": 2080, "Week": 52, "Bi-Weekly": 26, "Month": 12}
 LEVELS = ["I", "II", "III", "IV"]
+MIN_SOC = 3     # occupations with at least this many certified LCAs get a page
+MIN_TITLE = 3   # job titles with at least this many certified LCAs go in the search index
 
 
 def load_lca():
@@ -87,6 +89,26 @@ def load_wages():
     return a
 
 
+ACRONYMS = {"QA", "QC", "SAP", "ABAP", "LLC", "AI", "ML", "IT", "UI", "UX", "SQL", "AWS", "ETL", "BI", "HR", "VP", "AVP", "SVP",
+            "CEO", "CFO", "CTO", "COO", "CIO", "R&D", "US", "USA", "ERP", "CRM", "DBA", "GIS", "IOS", "API", "SRE", "HPC", "RF",
+            "CAD", "PLC", "EHS", "PMO", "SOC", "NLP", "BIM", "MEP", "CPA", "MD", "RN", "PHD", "SDET", "DSP", "FPGA", "ASIC",
+            "SOX", "KYC", "AML", "CX", "GTM", "ESG", "PCB", "IP", "SAS", "ITSM", "SAAS", "CRO", "PM", "EDI", "OT", "PT", "MRI"}
+ROMAN = re.compile(r"^(I{1,3}|IV|V|VI{0,3}|IX|X)$")
+
+
+def smart_title(s):
+    out = []
+    for w in str(s).split():
+        u = w.upper()
+        if u in ACRONYMS or ROMAN.match(u):
+            out.append(u)
+        elif u.startswith("NONR&D"):
+            out.append("Non-R&D")
+        else:
+            out.append("-".join(p[:1].upper() + p[1:].lower() for p in w.split("-")))
+    return " ".join(out)
+
+
 def norm_emp(s):
     s = str(s).upper()
     s = re.sub(r"[^A-Z0-9 ]", " ", s)
@@ -131,25 +153,31 @@ def main():
     # ---- socs.json
     soc_title = df.groupby("SOC").SOC_TITLE.agg(lambda s: s.value_counts().index[0])
     sc = df.groupby("SOC").size()
-    socs = [{"soc": s, "title": str(soc_title[s]).title(), "lca": int(sc[s])} for s in sc.sort_values(ascending=False).index if sc[s] >= 20]
+    lvk = df[df.PW_WAGE_LEVEL.isin(LEVELS)].groupby("SOC").PW_WAGE_LEVEL
+    entry = lvk.apply(lambda x: x.isin(["I", "II"]).mean())
+    medw = df[(df.WAGE_ANNUAL > 15000) & (df.WAGE_ANNUAL < 2_000_000)].groupby("SOC").WAGE_ANNUAL.median()
+    socs = [{"soc": s, "title": smart_title(soc_title[s]), "lca": int(sc[s]), "g": s[:2],
+             "entry": None if s not in entry.index else round(float(entry[s]), 3),
+             "med": None if s not in medw.index else int(medw[s])}
+            for s in sc.sort_values(ascending=False).index if sc[s] >= MIN_SOC and re.match(r"^\d\d-\d{4}$", str(s))]
     json.dump(socs, open(OUT / "socs.json", "w"), ensure_ascii=False)
     keep_socs = {s["soc"] for s in socs}
 
     # ---- titles.json: normalized job title -> dominant SOC
     t = df[df.SOC.isin(keep_socs)].copy()
-    t["TT"] = t.JOB_TITLE.str.upper().str.replace(r"[^A-Z0-9 /&+-]", " ", regex=True).str.split().str.join(" ").str.title()
+    t["TT"] = t.JOB_TITLE.str.upper().str.replace(r"[^A-Z0-9 /&+-]", " ", regex=True).str.split().str.join(" ").map(smart_title)
     tg = t.groupby(["TT", "SOC"]).size().rename("n").reset_index().sort_values("n", ascending=False)
     tot = tg.groupby("TT").n.sum()
     top = tg.drop_duplicates("TT")
-    top = top[top.TT.map(tot) >= 15].copy()
+    top = top[top.TT.map(tot) >= MIN_TITLE].copy()
     top["share"] = top.n / top.TT.map(tot)
     top["tot"] = top.TT.map(tot)
-    top = top.sort_values("tot", ascending=False).head(4000)
+    top = top.sort_values("tot", ascending=False).head(25000)
     # up to 3 alternative SOCs used for the same title (share >= 5%)
-    alts = {}
-    for k, g in tg[tg.TT.isin(set(top.TT))].groupby("TT"):
-        tt = g.n.sum()
-        alts[k] = [[s, round(n / tt, 2)] for s, n in zip(g.SOC.iloc[1:4], g.n.iloc[1:4]) if n / tt >= 0.05]
+    tg["rk"] = tg.groupby("TT").cumcount()
+    tg["sh"] = tg.n / tg.TT.map(tot)
+    sec = tg[(tg.rk.between(1, 3)) & (tg.sh >= 0.05) & tg.TT.isin(set(top.TT))]
+    alts = {k: [[s, round(float(h), 2)] for s, h in zip(g.SOC, g.sh)] for k, g in sec.groupby("TT")}
     json.dump([[r.TT, r.SOC, int(r.tot), round(float(r.share), 2), alts.get(r.TT, [])] for r in top.itertuples()],
               open(OUT / "titles.json", "w"), ensure_ascii=False)
 
@@ -164,7 +192,7 @@ def main():
     for s in keep_socs:
         d = d_by_soc[s]
         w = wages_by_soc.get(s)
-        out = {"soc": s, "title": str(soc_title[s]).title(), "wages": {}, "areas": {}, "national": {}}
+        out = {"soc": s, "title": smart_title(soc_title[s]), "wages": {}, "areas": {}, "national": {}}
         if w is not None:
             for r in w.itertuples():
                 if pd.notna(r.Level1):
