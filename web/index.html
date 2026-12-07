@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visa Odds</title>
+<meta name="description" content="H-1B sponsorship and selection odds for international students: by role, city and wage. Not legal advice.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap row">
+    <div class="brand"><span class="logo">◔</span> <b>Visa Odds</b> <span class="muted" data-i18n="tagline"></span></div>
+    <button id="lang" class="chip" aria-label="Switch language">中文</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1 data-i18n="h1"></h1>
+    <p class="muted" data-i18n="lede"></p>
+  </section>
+
+  <section class="card inputs">
+    <div class="grid3">
+      <label><span data-i18n="role"></span>
+        <input id="title" list="titles" autocomplete="off" placeholder="Data Analyst">
+        <datalist id="titles"></datalist>
+        <small id="socHint" class="muted"></small>
+      </label>
+      <label><span data-i18n="city"></span>
+        <input id="area" list="areas" autocomplete="off" placeholder="New York-Newark-Jersey City, NY-NJ">
+        <datalist id="areas"></datalist>
+        <small id="areaHint" class="muted"></small>
+      </label>
+      <label><span data-i18n="wage"></span>
+        <input id="wage" type="number" inputmode="numeric" min="0" step="1000" value="85000">
+        <small class="muted" data-i18n="wageHint"></small>
+      </label>
+    </div>
+    <div class="row wrapline gap">
+      <label class="check"><input id="masters" type="checkbox" checked> <span data-i18n="masters"></span></label>
+      <span class="presets"><span class="muted" data-i18n="try"></span>
+        <button class="chip" data-p="0">Data Analyst · NYC · $85k</button>
+        <button class="chip" data-p="1">Software Engineer · Seattle · $150k</button>
+        <button class="chip" data-p="2">Economist · DC · $110k</button>
+      </span>
+    </div>
+    <details class="scen">
+      <summary data-i18n="scenarios"></summary>
+      <div class="grid3">
+        <label><span data-i18n="poolL"></span>
+          <select id="pool">
+            <option value="fy2026" data-i18n="pool_fy2026"></option>
+            <option value="smaller" data-i18n="pool_smaller"></option>
+            <option value="dhs" data-i18n="pool_dhs"></option>
+          </select></label>
+        <label><span data-i18n="mixL"></span>
+          <select id="mix">
+            <option value="fy2027" data-i18n="mix_fy2027"></option>
+            <option value="dhs" data-i18n="mix_dhs"></option>
+          </select></label>
+        <label><span data-i18n="ruleL"></span>
+          <select id="rule">
+            <option value="current" data-i18n="rule_current"></option>
+            <option value="proposed" data-i18n="rule_proposed"></option>
+          </select></label>
+      </div>
+    </details>
+  </section>
+
+  <div id="empty" class="card muted" hidden></div>
+
+  <section id="results" hidden>
+    <div class="grid2">
+      <div class="card">
+        <div class="eyebrow" data-i18n="levelT"></div>
+        <div class="levelrow"><div id="badge" class="badge"></div><div id="levelText"></div></div>
+        <div id="ladder" class="ladder"></div>
+        <p id="nextStep" class="note"></p>
+      </div>
+      <div class="card">
+        <div class="eyebrow" data-i18n="oddsT"></div>
+        <div class="gaugewrap"><svg id="gauge" viewBox="0 0 200 120" aria-hidden="true"></svg>
+          <div class="gaugeval"><b id="oddsVal"></b><span id="oddsSub" class="muted"></span></div></div>
+        <div id="levelBars" class="lvbars"></div>
+        <p class="note" id="oldLottery"></p>
+        <button id="mcBtn" class="chip" data-i18n="mcBtn"></button> <small id="mcOut" class="muted"></small>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="eyebrow" data-i18n="marketT"></div>
+      <div id="market" class="stats"></div>
+      <div id="mixBar"></div>
+    </div>
+
+    <div class="card">
+      <div class="row between wrapline"><div class="eyebrow" data-i18n="empT"></div>
+        <label class="check small"><input id="scope" type="checkbox"> <span data-i18n="national"></span></label></div>
+      <div class="tablewrap"><table id="emp"><thead></thead><tbody></tbody></table></div>
+      <p class="note" data-i18n="empNote"></p>
+    </div>
+
+    <div class="card">
+      <div class="eyebrow" data-i18n="assumT"></div>
+      <ul id="assum" class="assum"></ul>
+      <ul id="costs" class="assum"></ul>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p><b data-i18n="legalT"></b> <span data-i18n="legal"></span></p>
+    <p class="muted" data-i18n="sources"></p>
+  </div>
+</footer>
+<script src="model.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

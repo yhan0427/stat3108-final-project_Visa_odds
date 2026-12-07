@@ -51,7 +51,9 @@ Source: [USCIS H-1B Electronic Registration Process](https://www.uscis.gov/worki
 
 **UNCONFIRMED → toggle:** the FY2027 pool size and the number selected. The app's default scenario uses the FY2026 values (≈339,000 unique beneficiaries, ≈120,141 selections). A "smaller pool" scenario uses 250,000, a guess at the deterrent effect of the $100k fee and weighting. That figure is an assumption, not a published number.
 
-**DERIVED level mix of FY2027 registrants**, for the default scenario: if each level's selection count is proportional to its count × weight, then dividing the selection shares by the weights gives registrant shares. Level III+IV is split in the same 12:5 ratio as DHS's petition mix. The result is roughly **I 36% / II 36% / III 20% / IV 8%**. This is an approximation, and the app shows it as one assumption. A DHS-mix scenario (28/55/12/5) is also offered.
+**DERIVED level mix of FY2027 registrants**, for the default scenario: we calibrate the registrant mix by fixed-point iteration so that *this app's model*, with the FY2026 pool (339k people, 120,141 selections, 66.1% master's), reproduces the published FY2027 selection shares exactly (I 17.8%, II 35.9%, III+IV 46.3%). Registrants at Level III and IV are assumed to be in a 12:5 ratio, as in DHS's petition mix. The result is **I 31.9% / II 35.9% / III 22.7% / IV 9.5%**. This is an approximation, and the app shows it as one assumption. A DHS-mix scenario (28/55/12/5) is also offered.
+
+**Model check (DERIVED):** with DHS's inputs (320,711 people, 28/55/12/5 mix), the app's simple linear formula reproduces DHS's published 15.29 / 30.58 / 45.9 / 61.16%. The app's default formula for weighted draws without replacement gives **17.0%** for Level I. That matches DHS's own Monte Carlo result (15,330 selected of 89,911 = **17.05%**), which the final rule describes as "slightly higher" than the linear figure.
 
 ## 4. Fees
 

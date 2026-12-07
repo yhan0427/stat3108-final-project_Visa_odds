@@ -1,0 +1,15 @@
+{
+ "lca_rows_certified_h1b": 492941,
+ "employers": 57704,
+ "level_mix": [
+  80518,
+  176451,
+  89418,
+  93799
+ ],
+ "level_known": 440186,
+ "new_employment_share": 0.30484784183096963,
+ "cap_exempt_likely_share": 0.053442501232399006,
+ "area_match_rate": 0.999872195658304,
+ "socs": 276
+}
