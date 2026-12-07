@@ -155,3 +155,46 @@ td.name{font-weight:600}
 .foot .legal{font-size:14px;color:var(--ink)}
 .c0{background:var(--c0)}.c1{background:var(--c1)}.c2{background:var(--c2)}.c3{background:var(--c3)}.c4{background:var(--c4)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* role picker */
+.pickbtn{position:relative}
+.pickbtn input{cursor:pointer;padding-right:40px}
+.pickbtn svg{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+dialog#picker{border:0;padding:0;border-radius:28px;width:min(760px,calc(100vw - 32px));height:min(780px,calc(100vh - 48px));background:var(--tile);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.25);overflow:hidden}
+dialog#picker::backdrop{background:rgba(0,0,0,.28);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+@media(max-width:600px){dialog#picker{width:100vw;height:100%;max-height:100%;max-width:100vw;border-radius:0;margin:0}}
+.pk{display:flex;flex-direction:column;height:100%}
+.pk-top{display:flex;gap:10px;align-items:center;padding:18px 20px 10px}
+.pk-search{flex:1;display:flex;align-items:center;gap:8px;background:var(--field);border-radius:14px;padding:0 14px;color:var(--muted)}
+.pk-search input{flex:1;border:0;background:transparent;font:inherit;font-size:17px;color:var(--ink);padding:12px 0;outline:none;width:100%}
+.pk-done{border:0;background:transparent;color:var(--blue);font-weight:600;font-size:16px;padding:8px 6px}
+.pk-ctl{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;padding:4px 20px 10px}
+.seg{display:inline-flex;background:var(--field);border-radius:10px;padding:2px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;color:var(--ink);font-size:13px;padding:6px 12px;border-radius:8px;white-space:nowrap}
+.seg button.on{background:var(--tile);box-shadow:0 1px 3px rgba(0,0,0,.12);font-weight:600}
+.pk-chips{display:flex;gap:8px;overflow-x:auto;padding:2px 20px 10px;scrollbar-width:none}
+.pk-chips::-webkit-scrollbar{display:none}
+.pk-chips button{border:0;background:var(--field);color:var(--ink);font-size:13px;padding:7px 14px;border-radius:999px;white-space:nowrap;flex:none}
+.pk-chips button.on{background:var(--ink);color:var(--bg)}
+.pk-entry{padding:0 20px 12px;border-bottom:1px solid var(--line)}
+.pk-body{flex:1;display:flex;min-height:0}
+.pk-list{flex:1;overflow-y:auto;padding:4px 8px 24px 20px;overscroll-behavior:contain}
+.pk-count{font-size:12px;color:var(--muted);padding:10px 0 4px}
+.pk-letter{position:sticky;top:0;background:color-mix(in srgb,var(--tile) 92%,transparent);backdrop-filter:blur(8px);font-weight:700;font-size:15px;padding:10px 0 4px;color:var(--muted);z-index:1}
+.pk-row{display:flex;width:100%;justify-content:space-between;align-items:center;gap:12px;text-align:left;border:0;background:transparent;color:var(--ink);padding:11px 12px;border-radius:12px}
+.pk-row:hover,.pk-row:focus-visible{background:var(--field);outline:none}
+.pk-main{display:flex;flex-direction:column;min-width:0}
+.pk-main b{font-weight:600;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pk-main small{font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pk-main mark{background:color-mix(in srgb,var(--blue) 18%,transparent);color:inherit;border-radius:3px;padding:0 1px}
+.pk-meta{display:flex;align-items:center;gap:8px;flex:none;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.pk-ent{background:var(--field);border-radius:999px;padding:2px 8px;font-size:12px}
+.pk-ent.hi{background:color-mix(in srgb,#34c759 16%,var(--tile));color:light-dark(#1d7a35,#5fd57e)}
+@media(max-width:600px){.pk-n{display:none}}
+.pk-rail{display:flex;flex-direction:column;justify-content:center;padding:6px 6px 6px 2px;gap:0}
+.pk-rail[hidden]{display:none}
+.pk-rail button{border:0;background:transparent;color:var(--blue);font-size:11px;font-weight:600;padding:1px 6px;line-height:1.35;border-radius:6px}
+.pk-rail button:disabled{color:var(--c0);cursor:default}
+.pk-rail button.on{background:var(--blue);color:#fff}
+.pk-none{color:var(--muted);text-align:center;padding:40px 20px}
+.pk-more{display:block;margin:14px auto;border:0;background:var(--field);color:var(--blue);border-radius:999px;padding:9px 18px;font-size:14px;font-weight:500}

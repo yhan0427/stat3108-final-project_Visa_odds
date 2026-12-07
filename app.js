@@ -147,12 +147,14 @@
     state.titles = titles; titles.forEach((r) => state.titleMap.set(r[0].toLowerCase(), r));
     state.socs = socs; socs.forEach((s) => state.socMap.set(s.soc, s));
     state.areas = areas; areas.forEach((a) => { state.areaByName.set(a.name.toLowerCase(), a); state.areaByCode.set(a.code, a); });
-    $("titles").innerHTML = titles.slice(0, 2500).map((r) => `<option value="${esc(r[0])}">`).join("") +
-      socs.map((s) => `<option value="${esc(s.title)}">SOC ${s.soc}</option>`).join("");
+    RolePicker.init({ titles, socs, socMap: state.socMap, getLang: () => lang, onPick: (name) => { $("title").value = name; run(); } });
+    const openPicker = () => RolePicker.open();
+    $("title").addEventListener("click", openPicker);
+    $("title").addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " " || e.key === "ArrowDown") { e.preventDefault(); openPicker(); } });
     $("areas").innerHTML = areas.filter((a) => a.lca > 0).map((a) => `<option value="${esc(a.name)}">`).join("");
     ["title", "area", "wage", "masters", "pool", "mix", "rule", "scope"].forEach((id) => $(id).addEventListener("input", debounce(run, 250)));
     document.querySelectorAll("[data-p]").forEach((b) => b.addEventListener("click", () => applyPreset(PRESETS[+b.dataset.p])));
-    $("lang").addEventListener("click", () => { lang = lang === "en" ? "zh" : "en"; try { localStorage.setItem("vo-lang", lang); } catch (e) {} applyLang(); run(); });
+    $("lang").addEventListener("click", () => { lang = lang === "en" ? "zh" : "en"; try { localStorage.setItem("vo-lang", lang); } catch (e) {} applyLang(); RolePicker.render(); run(); });
     $("mcBtn").addEventListener("click", runMC);
     $("socHint").addEventListener("click", (e) => { const a = e.target.closest("a.alt"); if (a) { e.preventDefault(); $("title").value = a.dataset.t; run(); } });
     applyLang();
